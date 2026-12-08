@@ -4,10 +4,10 @@ Plays a song and types its lyrics live in your terminal, line by line. A small P
 
 ## Features
 
-- ⌨️ Typewriter effect, with its own typing speed and pause for each line
-- 🎨 Coloured, indented lyrics with emoji decorations
-- 🔊 Music plays in the background through `mpv` while the lyrics type
-- 🔇 Still shows the lyrics if the audio file or `mpv` is missing
+-  Typewriter effect, with its own typing speed and pause for each line
+-  Coloured, indented lyrics with emoji decorations
+-  Music plays in the background through `mpv` while the lyrics type
+-  Still shows the lyrics if the audio file or `mpv` is missing
 
 ## Requirements
 

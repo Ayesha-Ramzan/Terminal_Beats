@@ -2,9 +2,9 @@
 
 Plays a song and types its lyrics live in your terminal, line by line. A small Python CLI project.
 
-## Terminal preview
+## Demo video
 
-![Terminal Beats displaying coloured text output during its demo](docs/images/project-preview.jpg)
+[Watch the Terminal Beats demo](docs/terminal-beats-demo.mp4)
 
 ## Features
 

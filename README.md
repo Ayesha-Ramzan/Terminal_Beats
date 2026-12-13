@@ -4,7 +4,7 @@ Plays a song and types its lyrics live in your terminal, line by line. A small P
 
 ## Demo video
 
-[Watch the Terminal Beats demo](docs/terminal-beats-demo.mp4)
+https://github.com/user-attachments/assets/4376a30b-7688-450d-ba66-066bbc557965
 
 ## Features
 

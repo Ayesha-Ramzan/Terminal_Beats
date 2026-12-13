@@ -2,6 +2,10 @@
 
 Plays a song and types its lyrics live in your terminal, line by line. A small Python CLI project.
 
+## Terminal preview
+
+![Terminal Beats displaying coloured text output during its demo](docs/images/project-preview.jpg)
+
 ## Features
 
 -  Typewriter effect, with its own typing speed and pause for each line

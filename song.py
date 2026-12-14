@@ -1,7 +1,10 @@
 import time
 import sys
-import subprocess
 import os
+
+# "Hello from the pygame community"
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"
+import pygame
 
 # ==========================================
 # CONFIGURATION & CONSTANTS
@@ -18,28 +21,26 @@ AUDIO_FILE = "background-music.mp3"
 
 
 # ==========================================
-# AUDIO
+# AUDIO (PYGAME)
 # ==========================================
 
 def start_music(file_path):
     """
-    Starts playing the mp3 in the background (non-blocking).
-    Returns the process handle so we can stop it later.
+    Starts playing the mp3 in the background using pygame.mixer.
+    Returns True if music started, False otherwise.
     """
     if not os.path.exists(file_path):
         print(f"[!] Audio file not found: {file_path} — playing lyrics without sound.")
-        return None
+        return False
 
     try:
-        process = subprocess.Popen(
-            ["mpv", "--no-video", "--really-quiet", file_path],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        return process
-    except FileNotFoundError:
-        print("[!] 'mpv' not found. Install it with: sudo pacman -S mpv")
-        return None
+        pygame.mixer.init()
+        pygame.mixer.music.load(file_path)
+        pygame.mixer.music.play()
+        return True
+    except pygame.error as e:
+        print(f"[!] Could not play audio: {e}")
+        return False
 
 
 # ==========================================
@@ -84,7 +85,7 @@ def play_song(lyrics_data):
 # EXECUTION
 # ==========================================
 
-if __name__ == "__main__": 
+if __name__ == "__main__":
 
     song_lyrics = [
         {"text": "Jaagi jaagi soyi na main saari raat, tere liye  >>📖✨", "char_speed": 0.09, "line_pause": 3.5, "color": PINK, "indent": 0},
@@ -95,10 +96,11 @@ if __name__ == "__main__":
         {"text": "Duniya bhulayi maine, tere liye 🔢🚫", "char_speed": 0.08, "line_pause": 2.5, "color": PINK, "indent": 0},
     ]
 
-    music_process = start_music(AUDIO_FILE)
+    music_started = start_music(AUDIO_FILE)
 
     try:
         play_song(song_lyrics)
     finally:
-        if music_process:
-            music_process.terminate()
+        if music_started:
+            pygame.mixer.music.stop()
+            pygame.mixer.quit()
